@@ -1,0 +1,25 @@
+[project]
+name = "garmin-mcp"
+version = "0.1.0"
+description = "Read-only Garmin Connect MCP server for ChatGPT"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=4.2.12",
+    "garminconnect>=0.3.23",
+]
+
+[project.scripts]
+garmin-mcp = "garmin_mcp.server:main"
+garmin-login = "garmin_mcp.login:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "RUF"]
